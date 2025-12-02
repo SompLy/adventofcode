@@ -4,7 +4,7 @@
 #include <fstream>
 
 Day1::Day1() :
-    m_stepCurrent(0),
+    m_stepCurrent(50),
     m_password(0)
 {
     std::ifstream file("Day1Data.txt");
@@ -69,12 +69,14 @@ void Day1::Step(bool stepDir,  int stepAmount)
             if (m_stepCurrent == 99)
             {
                 m_stepCurrent = 0;
+                m_password += 1;
                 continue;
             }
-
             m_stepCurrent += 1;
         }
+
+            if (m_stepCurrent == 0)
+                m_password += 1;
     }
-    if (m_stepCurrent == 0)
-        m_password += 1;
+    std::cout << m_stepCurrent << "\n";
 }
